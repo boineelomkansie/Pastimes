@@ -1,0 +1,5 @@
+John Doe,john@gmail.com,john123,12345678,123 Street,0
+Jane Smith,jane@gmail.com,jane123,12345678,456 Road,0
+Mike Brown,mike@gmail.com,mike123,12345678,789 Avenue,0
+Lisa White,lisa@gmail.com,lisa123,12345678,101 City,0
+Tom Black,tom@gmail.com,tom123,12345678,202 Town,0
