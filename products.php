@@ -2,6 +2,23 @@
 include("DBConn.php");
 session_start();
 
+require_once("classes/ShoppingCart.php");
+
+$cart = new ShoppingCart();
+
+// Add item to cart
+if (isset($_POST["addToCart"])) {
+
+    $cart->AddItem(
+        $_POST["id"],
+        $_POST["name"],
+        $_POST["price"],
+        1
+    );
+
+    echo "<script>alert('Item added to cart!');</script>";
+}
+
 // Protect page
 if (!isset($_SESSION["username"])) {
     header("Location: login.php");
@@ -18,19 +35,16 @@ $result = mysqli_query($conn, $sql);
 
 <head>
     <title>Products</title>
-
-    <script>
-    function addToCart(price) {
-        alert("Item added! Price: R" + price);
-    }
-    </script>
     <link rel="stylesheet" href="css/style.css">
-
 </head>
 
 <body>
 
     <h2>Available Clothing Items</h2>
+
+    <p style="text-align:center;">
+        <a href="cart.php">🛒 View Cart</a>
+    </p>
 
     <table border="1">
         <tr>
@@ -42,27 +56,54 @@ $result = mysqli_query($conn, $sql);
         </tr>
 
         <?php
-while ($row = mysqli_fetch_assoc($result)) {
-    echo "<tr>";
+        while ($row = mysqli_fetch_assoc($result)) {
+        ?>
+        <tr>
 
-    echo "<td><img src='images/".$row["image"]."' width='100'></td>";
-    echo "<td>".$row["item_name"]."</td>";
-    echo "<td>".$row["description"]."</td>";
-    echo "<td>R".$row["price"]."</td>";
+            <td>
+                <img src="images/<?php echo $row['image']; ?>" width="100">
+            </td>
 
-    echo "<td>
-        <button onclick='addToCart(".$row["price"].")'>
-            Add to Cart
-        </button>
-    </td>";
+            <td>
+                <?php echo $row['item_name']; ?>
+            </td>
 
-    echo "</tr>";
-}
-?>
+            <td>
+                <?php echo $row['description']; ?>
+            </td>
+
+            <td>
+                R<?php echo $row['price']; ?>
+            </td>
+
+            <td>
+
+                <form method="POST">
+
+                    <input type="hidden" name="id" value="<?php echo $row['item_id']; ?>">
+
+                    <input type="hidden" name="name" value="<?php echo $row['item_name']; ?>">
+
+                    <input type="hidden" name="price" value="<?php echo $row['price']; ?>">
+
+                    <button type="submit" name="addToCart">
+                        Add To Cart
+                    </button>
+
+                </form>
+
+            </td>
+
+        </tr>
+
+        <?php
+        }
+        ?>
 
     </table>
 
     <br>
+
     <a href="logout.php">Logout</a>
 
 </body>
